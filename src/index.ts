@@ -19,12 +19,12 @@ class Remote {
       const commands: Array<string> = readdirSync(this.cmd)
         .filter((file) => file.endsWith('.ts'))
         .map((file) => file.slice(0, -3));
-      const command: Array<string> = (req.params.command || '').split(' ');
+      const command: Array<string> = (decodeURI(req.params.command) || '').split(' ');
       res.send(commands.includes(command.shift()?.toLowerCase()));
     });
 
     app.get('/message/:content', (req, res) => {
-      const args: Array<string> = req.params.content.split(' ');
+      const args: Array<string> = decodeURI(req.params.content).split(' ');
       const command: any = args.shift()?.toLowerCase();
       handler(res, command, args, this.cmd);
     });
