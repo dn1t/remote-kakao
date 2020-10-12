@@ -12,13 +12,6 @@ class Remote {
   setPath(path: string) {
     this.cmd = join(require.main.path, path);
   }
-  api = {
-    ImageDB: {
-      getImage() {
-        return;
-      },
-    },
-  };
   login() {
     if (this.cmd === null) throw new Error('No command directory set!');
 
@@ -27,14 +20,12 @@ class Remote {
         .filter((file) => file.endsWith('.ts'))
         .map((file) => file.slice(0, -3));
       const command: Array<string> = (req.params.command || '').split(' ');
-      console.log('wwa');
       res.send(commands.includes(command.shift()?.toLowerCase()));
     });
 
     app.get('/message/:content', (req, res) => {
       const args: Array<string> = req.params.content.split(' ');
       const command: any = args.shift()?.toLowerCase();
-      console.log('wwa22');
       handler(res, command, args, this.cmd);
     });
 
