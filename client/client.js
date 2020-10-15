@@ -24,8 +24,14 @@ const response = (room, msg, sender, isGroupChat, replier, ImageDB, packageName)
   if (hasCommand) {
     let data = org.jsoup.Jsoup.connect([config.url, '/message/', msg.slice(config.prefix.length)].join(''))
       .ignoreContentType(true)
-      .get()
-      .text();
+      .ignoreHttpErrors(true)
+      .data('sender', sender)
+      .data('isGroupChat', isGroupChat)
+      .data('profileImage', ImageDB.getProfileImage())
+      .method(org.jsoup.Connection.Method.POST)
+      .execute()
+      .body();
+
     let { type, response } = JSON.parse(data);
     if (type === 'plain') {
       replier.reply(response);
