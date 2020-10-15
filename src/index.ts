@@ -23,14 +23,27 @@ class Remote {
       res.send(commands.includes(command.shift()?.toLowerCase()));
     });
 
-    app.get('/message/:content', (req, res) => {
+    app.post('/message/:content', (req, res) => {
       const args: Array<string> = decodeURI(req.params.content).split(' ');
       const command: any = args.shift()?.toLowerCase();
-      handler(res, command, args, this.cmd);
+      handler(res, command, args, req.body, this.cmd);
     });
 
     app.listen(port, () => console.log(`https://localhost:${port}`));
   }
 }
 
+interface KakaoLink {
+  link_ver: string;
+  template_id: string | number;
+  template_args: any;
+}
+
+interface Api {
+  sender: string;
+  isGroupChat: boolean;
+  profileImage: string;
+}
+
 export default Remote;
+export { KakaoLink, Api };
