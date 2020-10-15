@@ -2,12 +2,16 @@ import * as express from 'express';
 import { PathLike, readdirSync } from 'fs';
 import { join } from 'path';
 import handler from './handler';
-import { json } from 'body-parser';
+import { urlencoded } from 'body-parser';
 
 const app = express();
 const port = process.env.PORT || 3000;
 
-app.use(json());
+app.use(
+  urlencoded({
+    extended: true,
+  })
+);
 
 class Remote {
   constructor() {}
