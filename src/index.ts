@@ -1,56 +1,29 @@
-import * as express from 'express';
-import { PathLike, readdirSync } from 'fs';
-import { join } from 'path';
+import express from 'express';
+import { json } from 'body-parser';
 import handler from './handler';
-import { urlencoded } from 'body-parser';
+import * as fs from 'fs';
+import { join } from 'path';
 
 const app = express();
 const port = process.env.PORT || 3000;
 
-app.use(
-  urlencoded({
-    extended: true,
-  })
-);
+app.use(json());
 
-class Remote {
-  constructor() {}
-  cmd: PathLike | null = null;
-  setPath(path: string) {
-    this.cmd = join(require.main.path, path);
-  }
-  login() {
-    if (this.cmd === null) throw new Error('No command directory set!');
+app.get('/', (req, res) => {
+  res.send({
+    '커맨드 실행': 'POST /command/:cmd HTTP/2',
+  });
+});
 
-    app.get('/has/:command', (req, res) => {
-      const commands: Array<string> = readdirSync(this.cmd)
-        .filter((file) => file.endsWith('.ts'))
-        .map((file) => file.slice(0, -3));
-      const command: Array<string> = (decodeURI(req.params.command) || '').split(' ');
-      res.send(commands.includes(command.shift()?.toLowerCase()));
-    });
+app.get('/check/:cmd', (req, res) => {
+  if (fs.existsSync(join(__dirname, './commands', `${req.params.cmd}.ts`))) res.send(true);
+  else res.send(false);
+});
 
-    app.post('/message/:content', (req, res) => {
-      const args: Array<string> = decodeURI(req.params.content).split(' ');
-      const command: any = args.shift()?.toLowerCase();
-      handler(res, command, args, req.body, this.cmd);
-    });
+app.post('/command/:cmd', (req, res) => {
+  const replies = new Array();
+  handler(req.params.cmd, req.body.args, req.body, replies);
+  res.send(replies);
+});
 
-    app.listen(port, () => console.log(`https://localhost:${port}`));
-  }
-}
-
-interface KakaoLink {
-  link_ver: string;
-  template_id: string | number;
-  template_args: any;
-}
-
-interface Api {
-  sender: string;
-  isGroupChat: boolean;
-  profileImage: string;
-}
-
-export default Remote;
-export { KakaoLink, Api };
+app.listen(port, () => console.log(`http://localhost:${port}`));

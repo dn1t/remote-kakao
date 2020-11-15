@@ -25,7 +25,6 @@
 
 ## Apps Tested
 
-- [채팅 자동응답 봇](https://play.google.com/store/apps/details?id=com.darktornado.chatbot) (com.darktornado.chatbot)
 - [메신저봇R](https://play.google.com/store/apps/details?id=com.xfl.msgbot) (com.xfl.msgbot)
 
 ## LICENSE
