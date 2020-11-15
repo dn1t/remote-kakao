@@ -13,8 +13,9 @@ export default (
     isDebugRoom: boolean;
     isGroupChat: boolean;
   },
-  replies: Array<{ type: MsgType; room: string; msg: string }>
+  replies: Array<{ type: MsgType; room: string; msg: string }>,
+  path: string
 ) => {
   const msg = new Message(cmd, args, replies, api);
-  return require(`./commands/${cmd}`).exec(msg, new Api(api));
+  return require(`${path}/${cmd}`).exec(msg, new Api(api));
 };

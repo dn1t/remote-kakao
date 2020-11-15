@@ -1,7 +1,8 @@
 {
   "name": "remote-kakao",
-  "version": "3.0.0",
-  "main": "src/index.ts",
+  "version": "3.1.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
   "author": "tica",
   "license": "MIT",
   "scripts": {
