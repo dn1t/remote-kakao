@@ -63,6 +63,7 @@ export class Message {
   /**
    * Send the message to the channel the message was sent.
    * @param {string} text 메시지 내용
+   * @param {MsgType} type 보낼 메시지의 타입
    */
   reply = (data: string | number | boolean | Kaling, type: MsgType = MsgType.Plain) => {
     const allowedTypes = ['string', 'number', 'boolean'];
@@ -83,10 +84,25 @@ export class Message {
   /**
    * Send the message to a channel.
    * @param {string} room 메시지 보낼 방 이름
-   * @param {string} text 메시지 내용
+   * @param {string | number | boolean | Kaling} data 메시지 내용
+   * @param {MsgType} type 보낼 메시지의 타입
    */
-  //send = (room: string, text: Array<string | number | boolean>) =>
-  //  r.push({ room, msg: text.map((t) => t.toString()).join(' ') });
+  send = (room: string, data: string | number | boolean | Kaling, type: MsgType = MsgType.Plain) => {
+    const allowedTypes = ['string', 'number', 'boolean'];
+    if (allowedTypes.includes(typeof data)) {
+      if (type === MsgType.Plain) {
+        r.push({ type: MsgType.Plain, room: room, msg: data.toString() });
+      } else {
+        throw new TypeError('Only type "string | number | boolean" is allowed.');
+      }
+    } else {
+      if (type === MsgType.Plain) {
+        throw new TypeError('Only type "Kaling" is allowed.');
+      } else if (typeof data === 'object') {
+        r.push({ type: MsgType.Kaling, room: room, msg: data as Kaling });
+      }
+    }
+  };
 }
 
 export type Exec = (msg: Message, api: Api) => void;
