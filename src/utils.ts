@@ -21,17 +21,44 @@ export class Api implements RawApi {
 export enum MsgType {
   Kaling = 'kaling',
   Plain = 'plain',
+  Share = 'share',
 }
 
-export interface Kaling {
-  link_ver: '4.0';
+export enum ShareType {
+  TEXT = 1,
+  IMAGE = 2,
+  VIDEO = 3,
+  MAP = 16,
+  FILE = 18,
+}
+
+export class Kaling {
+  constructor(id: number, args: { [args: string]: string }, ver: string = '4.0') {
+    this.link_ver = ver;
+    this.template_id = id;
+    this.template_args = args;
+  }
+  link_ver: string;
   template_id: number;
   template_args: {
     [args: string]: any;
   };
 }
 
-let r: Array<{ type: MsgType; room: string; msg: string | Kaling }> = [];
+export class ShareKakao {
+  constructor(id: string, type: ShareType, message: string, attachment: { [args: string]: string }) {
+    this.id = id;
+    this.type = type;
+    this.message = message;
+    this.attachment = attachment;
+  }
+  id: string;
+  type: ShareType | number;
+  message: string;
+  attachment: { [args: string]: string };
+}
+
+let r: Array<{ type: MsgType; room: string; msg: string | Kaling | ShareKakao }> = [];
 
 export class Message {
   constructor(
@@ -62,46 +89,29 @@ export class Message {
   };
   /**
    * Send the message to the channel the message was sent.
-   * @param {string} text 메시지 내용
-   * @param {MsgType} type 보낼 메시지의 타입
+   * @param {string | number | boolean | Kaling} data 메시지 내용
    */
-  reply = (data: string | number | boolean | Kaling, type: MsgType = MsgType.Plain) => {
-    const allowedTypes = ['string', 'number', 'boolean'];
-    if (allowedTypes.includes(typeof data)) {
-      if (type === MsgType.Plain) {
-        r.push({ type: MsgType.Plain, room: this.room.name, msg: data.toString() });
-      } else {
-        throw new TypeError('Only type "string | number | boolean" is allowed.');
-      }
+  reply = (data: string | number | boolean | Kaling) => {
+    if (data instanceof Kaling) {
+      r.push({ type: MsgType.Kaling, room: this.room.name, msg: data });
     } else {
-      if (type === MsgType.Plain) {
-        throw new TypeError('Only type "Kaling" is allowed.');
-      } else if (typeof data === 'object') {
-        r.push({ type: MsgType.Kaling, room: this.room.name, msg: data as Kaling });
-      }
+      r.push({ type: MsgType.Plain, room: this.room.name, msg: data.toString() });
     }
   };
   /**
    * Send the message to a channel.
    * @param {string} room 메시지 보낼 방 이름
    * @param {string | number | boolean | Kaling} data 메시지 내용
-   * @param {MsgType} type 보낼 메시지의 타입
    */
-  send = (room: string, data: string | number | boolean | Kaling, type: MsgType = MsgType.Plain) => {
-    const allowedTypes = ['string', 'number', 'boolean'];
-    if (allowedTypes.includes(typeof data)) {
-      if (type === MsgType.Plain) {
-        r.push({ type: MsgType.Plain, room: room, msg: data.toString() });
-      } else {
-        throw new TypeError('Only type "string | number | boolean" is allowed.');
-      }
+  send = (room: string, data: string | number | boolean | Kaling) => {
+    if (data instanceof Kaling) {
+      r.push({ type: MsgType.Kaling, room, msg: data });
     } else {
-      if (type === MsgType.Plain) {
-        throw new TypeError('Only type "Kaling" is allowed.');
-      } else if (typeof data === 'object') {
-        r.push({ type: MsgType.Kaling, room: room, msg: data as Kaling });
-      }
+      r.push({ type: MsgType.Plain, room, msg: data.toString() });
     }
+  };
+  sendShareKakao = (data: ShareKakao) => {
+    r.push({ type: MsgType.Share, room: this.room.name, msg: data });
   };
 }
 

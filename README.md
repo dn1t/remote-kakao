@@ -1,4 +1,5 @@
 # remote-kakao
+[Want Korean? || 한국어를 원하시나요?](https://github.com/thoratica/remote-kakao/blob/dev/README_KO.md)
 
 ## What is this?
 
@@ -6,22 +7,19 @@
 
 ## How can I use this?
 
-**_IF YOU USE A WI-FI ROUTER, YOU HAVE TO DO PORT-FORWARDING FIRST._**
+**_YOU MAY HAVE TO DO PORT-FORWARDING FIRST._**
 
-### Bot Instructions
-
-1. Install module `kaling.js` and `crypto.js` in your KakaoTalk bot app to send [KakaoLinks](https://developers.kakao.com/docs/latest/ko/message/common#kakaolink). (This file cannot be uploaded due to copyright.)
+1. Install Required || Optional modules
+  - `kaling.js` && `crypto.js` (required) (used to send [KakaoLinks](https://developers.kakao.com/docs/latest/ko/message/common#kakaolink)) (cannot be uploaded due to copyright)
+  - [shareKakao (optional)](https://github.com/EliF-ASeN/shareKakao) (used to send Images, Videos, Files, etc..) (not responsible for any damage caused by using this module)
 2. Create a new bot in your KakaoTalk bot app.
-3. Enter [this code](https://github.com/thoratica/remote-kakao/blob/dev/client/client.js) into your app, and edit the [config](https://github.com/thoratica/remote-kakao/blob/dev/client/client.js#L4~L10) variable.
-
-### Server Instructions
-
-1. Run `npm init` or `yarn init` to create a new Node.js app.
-2. Install dependencies with `npm i` or `yarn`.
-3. Install remote-kakao with `npm i remote-kakao` or `yarn add remote-kakao`.
-4. Create a `commands` folder and write your commands. (There are some examples in the [example repository](https://github.com/thoratica/remote-kakao-example).)
-5. Start the server with `npm start` or `yarn start`.
-6. Run the bot.
+3. Enter [this code](https://github.com/thoratica/remote-kakao/blob/dev/src/client/default.js) into your app, and edit the [server](https://github.com/thoratica/remote-kakao/blob/dev/src/client/default.js#L1) variable.
+4. Run `npm init` or `yarn init` to create a new Node.js app.
+5. Install dependencies with `npm i` or `yarn`.
+6. Install remote-kakao with `npm i remote-kakao` or `yarn add remote-kakao`.
+7. Create a `commands` folder and write your commands. (There are some examples in the [example repository](https://github.com/thoratica/remote-kakao-example))
+8. Start by running the server's main file.
+9. Run the bot.
 
 ## Apps Tested
 

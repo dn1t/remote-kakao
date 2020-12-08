@@ -1,0 +1,3 @@
+const server = 'https://k.tica.fun';
+
+const getLink=(...e)=>[server,...e].join("/"),bot=BotManager.getCurrentBot();if("true"===org.jsoup.Jsoup.connect(getLink("checkUpdate")).ignoreHttpErrors(!0).ignoreContentType(!0).get().text())try{bot.off(),FileStream.write(`${bot.getRootPath()}/remote-kakao.js`,`const server = '${server}'\n\n${JSON.parse(org.jsoup.Jsoup.connect(getLink("update")).ignoreHttpErrors(!0).ignoreContentType(!0).get().text()).code}`),bot.compile(),Log.d(`"${bot.getName()}" 이(가) 컴파일 되었습니다!`)}catch(e){Log.d(e)}else Log.d("업데이트가 없습니다!");
