@@ -9,17 +9,19 @@
 
 **_포트포워딩이 필요할 수 있습니다._**
 
-1. 필수 || 선택 모듈들을 설치하세요
+1. 메신저봇 설정에 들어가서 끝까지 스크롤을 내린 후, 저작권 문구를 연타하여 개발자 모드를 활성화하세요.
+2. "Use BabelJS" 를 클릭하여 활성화하세요.
+3. 필수 || 선택 모듈들을 설치하세요
   - `kaling.js` && `crypto.js` (필수) ([카카오링크](https://developers.kakao.com/docs/latest/ko/message/common#kakaolink)를 전송하기 위해 사용됨) (저작권으로 인해 업로드 불가)
   - [shareKakao (선택)](https://github.com/EliF-ASeN/shareKakao) (이미지, 동영상, 파일 등을 사용하기 위해 사용됨) (이 모듈을 사용해 얻게 되는 피해는 책임지지 않음)
-2. 자신의 카카오톡 봇 앱에서 새 앱을 만드세요.
-3. [이 코드](https://github.com/thoratica/remote-kakao/blob/dev/src/client/default.js)를 자신의 봇 앱에 넣고, [server](https://github.com/thoratica/remote-kakao/blob/dev/src/client/default.js#L1) 변수를 수정하세요.
-4. `npm init` 또는 `yarn init` 으로 새 Node.js 봇을 만드세요
-5. `npm i` 또는 `yarn` 으로 의존성 모듈들을 설치하세요.
-6. `npm i remote-kakao` 또는 `yarn add remote-kakao` 으로 remote-kakao를 설치하세요.
-7. `commands` 폴더를 만들고 자신의 명령어들을 작성하세요. ([예시 레포](https://github.com/thoratica/remote-kakao-example)에 몇 가지 예시가 있음)
-8. 서버의 메인 파일을 실행해 시작하세요.
-9. 봇을 실행하세요.
+4. 자신의 카카오톡 봇 앱에서 새 앱을 만드세요. (BabelJS 옵션에 체크하세요)
+5. [이 코드](https://github.com/thoratica/remote-kakao/blob/dev/src/client/default.js)를 자신의 봇 앱에 넣고, [server](https://github.com/thoratica/remote-kakao/blob/dev/src/client/default.js#L1) 변수를 수정하세요.
+6. `npm init` 또는 `yarn init` 으로 새 Node.js 봇을 만드세요
+7. `npm i` 또는 `yarn` 으로 의존성 모듈들을 설치하세요.
+8. `npm i remote-kakao` 또는 `yarn add remote-kakao` 으로 remote-kakao를 설치하세요.
+9. `commands` 폴더를 만들고 자신의 명령어들을 작성하세요. ([예시 레포](https://github.com/thoratica/remote-kakao-example)에 몇 가지 예시가 있음)
+10. 서버의 메인 파일을 실행해 시작하세요.
+11. 봇을 실행하세요.
 
 ## 실험된 봇 앱
 

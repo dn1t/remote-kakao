@@ -9,17 +9,19 @@
 
 **_YOU MAY HAVE TO DO PORT-FORWARDING FIRST._**
 
-1. Install Required || Optional modules
+1. Go to MessengerBot Settings, scroll to the bottom, and repeat clicking the copyright text to enable developer mode.
+2. Click "Use BabelJS" to enable it.
+3. Install Required || Optional modules
   - `kaling.js` && `crypto.js` (required) (used to send [KakaoLinks](https://developers.kakao.com/docs/latest/ko/message/common#kakaolink)) (cannot be uploaded due to copyright)
   - [shareKakao (optional)](https://github.com/EliF-ASeN/shareKakao) (used to send Images, Videos, Files, etc..) (not responsible for any damage caused by using this module)
-2. Create a new bot in your KakaoTalk bot app.
-3. Enter [this code](https://github.com/thoratica/remote-kakao/blob/dev/src/client/default.js) into your app, and edit the [server](https://github.com/thoratica/remote-kakao/blob/dev/src/client/default.js#L1) variable.
-4. Run `npm init` or `yarn init` to create a new Node.js app.
-5. Install dependencies with `npm i` or `yarn`.
-6. Install remote-kakao with `npm i remote-kakao` or `yarn add remote-kakao`.
-7. Create a `commands` folder and write your commands. (There are some examples in the [example repository](https://github.com/thoratica/remote-kakao-example))
-8. Start by running the server's main file.
-9. Run the bot.
+4. Create a new bot in your KakaoTalk bot app. (Check on the BabelJS option)
+5. Enter [this code](https://github.com/thoratica/remote-kakao/blob/dev/src/client/default.js) into your app, and edit the [server](https://github.com/thoratica/remote-kakao/blob/dev/src/client/default.js#L1) variable.
+6. Run `npm init` or `yarn init` to create a new Node.js app.
+7. Install dependencies with `npm i` or `yarn`.
+8. Install remote-kakao with `npm i remote-kakao` or `yarn add remote-kakao`.
+9. Create a `commands` folder and write your commands. (There are some examples in the [example repository](https://github.com/thoratica/remote-kakao-example))
+10. Start by running the server's main file.
+11. Run the bot.
 
 ## Apps Tested
 
