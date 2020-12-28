@@ -21,6 +21,7 @@ class Kakao {
   package: string = 'com.kakao.talk';
   port: number = 3000;
   update: boolean = true;
+  rooted: boolean = false;
   setPath(path: string) {
     this.cmd = join(require.main?.path as string, path);
   }
@@ -30,9 +31,10 @@ class Kakao {
   setPort(port: number) {
     this.port = port;
   }
-  useShareKakao(use: boolean = false, pkg: string = 'com.kakao.talk') {
+  useShareKakao(use: boolean = false, pkg: string = 'com.kakao.talk', rooted: boolean = false) {
     this.shareKakao = use;
     this.package = pkg;
+    this.rooted = rooted;
   }
   login(email: string, password: string) {
     if (this.cmd === null) throw new Error('No command directory set!');
@@ -54,7 +56,13 @@ class Kakao {
         code: js(`
       const kaling = new (require('kaling.js').Kakao())();${
         this.shareKakao ? `\nconst shareKakao = new (require('share.js'))()\nshareKakao.package('${this.package}')` : ''
-      }
+      }${
+          this.rooted
+            ? `
+      
+      java.lang.Runtime.getRuntime().exec('su')`
+            : ''
+        }
 
       const key = '${this.jsKey}';
       const email = '${email}';
