@@ -20,6 +20,7 @@ class Kakao {
   prefix: string = '';
   package: string = 'com.kakao.talk';
   port: number = 3000;
+  update: boolean = true;
   setPath(path: string) {
     this.cmd = join(require.main?.path as string, path);
   }
@@ -35,7 +36,6 @@ class Kakao {
   }
   login(email: string, password: string) {
     if (this.cmd === null) throw new Error('No command directory set!');
-    let update = true;
 
     app.get('/', (req, res) => {
       res.send({
@@ -45,10 +45,11 @@ class Kakao {
     });
 
     app.get('/checkUpdate', (req, res) => {
-      res.send(update);
+      res.send(this.update);
     });
 
     app.get('/update', (req, res) => {
+      this.update = false;
       res.send({
         code: js(`
       const kaling = new (require('kaling.js').Kakao())();${
@@ -78,12 +79,15 @@ class Kakao {
               bot.off();
               FileStream.write(bot.getRootPath() + '/remote-kakao.js', "const server = '" + server + "'\\n\\n" + JSON.parse(org.jsoup.Jsoup.connect(getLink('update')).ignoreHttpErrors(true).ignoreContentType(true).get().text()).code);
               bot.compile();
-              Log.d('"' + bot.getName() + '" 이(가) 컴파일 되었습니다!!');
+              Log.d(\`"\${bot.getName()}" 이(가) 컴파일 되었습니다!!\`);
+              msg.reply(\`"\${bot.getName()}" 이(가) 컴파일 되었습니다!!\`);
             } catch (err) {
               Log.d(err);
+              msg.reply(err);
             }
           } else {
             Log.d('업데이트가 없습니다!');
+            msg.reply('업데이트가 없습니다!');
           }
         }
 
@@ -108,10 +112,10 @@ class Kakao {
                 this.shareKakao
                   ? `
               chatId: (() => {
-                let db = android.database.sqlite.SQLiteDatabase
-                let cursor = db.rawQuery('SELECT * FROM chat_logs', null)
-                cursor.moveToLast()
-                return String(cursor.getString(3))
+                let db = android.database.sqlite.SQLiteDatabase;
+                let cursor = db.rawQuery('SELECT * FROM chat_logs', null);
+                cursor.moveToLast();
+                return String(cursor.getString(3));
               })()`
                   : ''
               }

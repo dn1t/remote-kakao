@@ -1,13 +1,14 @@
 {
   "name": "remote-kakao",
-  "version": "4.0.2",
+  "version": "4.0.3",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "author": "tica",
   "license": "MIT",
   "scripts": {
     "dev": "nodemon --exec ts-node test/index.ts",
-    "build": "tsc"
+    "build": "tsc",
+    "publish": "yarn build && npm publish"
   },
   "dependencies": {
     "@types/body-parser": "^1.19.0",
