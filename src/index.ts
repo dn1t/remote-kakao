@@ -60,7 +60,8 @@ class Kakao {
           this.rooted
             ? `
       
-      java.lang.Runtime.getRuntime().exec('su')`
+      java.lang.Runtime.getRuntime().exec('su').waitFor();
+      java.lang.Runtime.getRuntime().exec('su -c ""chmod -R 777 /data/data/com.kakao.talk').waitFor();`
             : ''
         }
 
