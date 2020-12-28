@@ -112,7 +112,7 @@ class Kakao {
                 this.shareKakao
                   ? `
               chatId: (() => {
-                let db = android.database.sqlite.SQLiteDatabase;
+                let db = android.database.sqlite.SQLiteDatabase.openDatabase('/data/data/${this.package}/databases/KakaoTalk.db', null, android.database.sqlite.SQLiteDatabase.CREATE_IF_NECESSARY);
                 let cursor = db.rawQuery('SELECT * FROM chat_logs', null);
                 cursor.moveToLast();
                 return String(cursor.getString(3));
