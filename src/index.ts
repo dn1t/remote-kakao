@@ -104,7 +104,17 @@ class Kakao {
                 avatar: msg.author.avatar.getBase64(),
               },
               isDebugRoom: msg.isDebugRoom,
-              isGroupChat: msg.isGroupChat,
+              isGroupChat: msg.isGroupChat,${
+                this.shareKakao
+                  ? `
+              chatId: (() => {
+                let db = android.database.sqlite.SQLiteDatabase
+                let cursor = db.rawQuery('SELECT * FROM chat_logs', null)
+                cursor.moveToLast()
+                return String(cursor.getString(3))
+              })()`
+                  : ''
+              }
             })
           )
           .execute()

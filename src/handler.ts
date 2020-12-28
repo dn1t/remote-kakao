@@ -12,6 +12,7 @@ export default (
     };
     isDebugRoom: boolean;
     isGroupChat: boolean;
+    chatId?: string;
   },
   replies: Array<{ type: MsgType; room: string; msg: string }>,
   path: string
