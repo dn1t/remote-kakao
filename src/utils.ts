@@ -3,6 +3,7 @@ interface RawApi {
   args: Array<string>;
   isDebugRoom: boolean;
   isGroupChat: boolean;
+  chatId?: string;
 }
 
 export class Api implements RawApi {
@@ -10,11 +11,13 @@ export class Api implements RawApi {
   args: Array<string>;
   isDebugRoom: boolean;
   isGroupChat: boolean;
+  chatId?: string;
   constructor(data: RawApi) {
     this.room = data.room;
     this.args = data.args;
     this.isDebugRoom = data.isDebugRoom;
     this.isGroupChat = data.isGroupChat;
+    this.chatId = data.chatId;
   }
 }
 
