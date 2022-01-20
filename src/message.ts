@@ -1,48 +1,65 @@
+import { randomUUID } from 'crypto';
 import { RemoteInfo, Socket } from 'dgram';
+import { EventEmitter } from 'events';
+import { KakaoLinkClient } from 'node-kakaolink';
 
 class Message {
-  public room;
-  public text;
-  public sender;
-  public isGroupChat;
-  public getProfileImage;
-  private getSocket;
-  public remote;
+  private socket: Socket;
+  private sessionEmitter: EventEmitter;
+  private kakaoLink?: KakaoLinkClient;
+  public remoteInfo: RemoteInfo;
+  public room: string;
+  public content: string;
+  public sender: string;
+  public isGroupChat: boolean;
+  public getProfileImage: () => string;
 
-  constructor(data: { room: string; text: string; sender: string; isGroupChat: boolean; profileImage: string }, socket: Socket, remote: RemoteInfo) {
+  constructor(data: Record<string, any>, sessionEmitter: EventEmitter, socket: Socket, remoteInfo: RemoteInfo, kakaoLink?: KakaoLinkClient) {
+    this.socket = socket;
+    this.sessionEmitter = sessionEmitter;
+    this.remoteInfo = remoteInfo;
     this.room = data.room;
-    this.text = data.text;
+    this.content = data.content;
     this.sender = data.sender;
     this.isGroupChat = data.isGroupChat;
-    this.getProfileImage = () => data.profileImage;
-    this.getSocket = () => socket;
-    this.remote = remote;
+    this.getProfileImage = () => data.getProfileImage;
+    this.kakaoLink = kakaoLink;
   }
 
-  public async replyRoom(room: string, text: string, timeout = 10000) {
-    return await new Promise<boolean>((res, rej) => {
-      const data = JSON.stringify({ event: 'sendText', data: { room, text } });
+  public async replyText(
+    text: string,
+    room: string = this.room,
+    address: string = this.remoteInfo.address,
+    port = this.remoteInfo.port,
+    timeout: number = 60
+  ): Promise<Record<string, any>> {
+    return new Promise((res, rej) => {
+      const session = randomUUID();
+      const data = encodeURIComponent(JSON.stringify({ event: 'sendText', data: { room, text }, session }));
 
-      setTimeout(() => rej('timeout'), timeout);
+      const handler = (success: boolean, data?: Record<string, any>) => {
+        if (!success) rej();
+        else res(data === undefined ? { success } : { success, data });
 
-      const handler = (msg: any) => {
-        const { event, data } = JSON.parse(msg.toString());
-
-        switch (event) {
-          case 'sent':
-            res(data.success);
-            break;
-        }
-
-        this.getSocket().off('message', handler);
+        this.sessionEmitter.off(session, handler);
       };
-      this.getSocket().on('message', handler);
 
-      this.getSocket().send(data, 0, data.length, this.remote.port, this.remote.address);
+      this.sessionEmitter.on(session, handler);
+      this.socket.send(data, 0, data.length, port, address);
+
+      setTimeout(() => rej(), 1000 * timeout);
     });
   }
-  public reply(text: string) {
-    return this.replyRoom(this.room, text);
+
+  public async replyKakaoLink(template: { id: number; args?: Record<string, any> }, room: string = this.room) {
+    return new Promise((res, rej) => {
+      if (!this.kakaoLink) return rej('카카오링크 사용이 설정되지 않았습니다.');
+
+      this.kakaoLink
+        .sendLink(room, { link_ver: '4.0', template_id: template.id, template_args: template.args ?? {} }, 'custom')
+        .then(res)
+        .catch(rej);
+    });
   }
 }
 
