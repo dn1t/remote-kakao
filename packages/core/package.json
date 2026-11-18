@@ -1,0 +1,17 @@
+{
+  "name": "@remote-kakao/core",
+  "version": "3.0.0-alpha.0",
+  "keywords": [
+    "kakaotalk",
+    "kakaotalk-bot",
+    "remote-kakao"
+  ],
+  "license": "MPL-2.0",
+  "author": "David Lee <me@tica.fun>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dn1t/remote-kakao.git",
+    "directory": "packages/core"
+  },
+  "type": "module"
+}
