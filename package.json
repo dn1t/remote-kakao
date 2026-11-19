@@ -2,11 +2,6 @@
   "name": "@remote-kakao/monorepo",
   "version": "0.0.0",
   "private": true,
-  "keywords": [
-    "kakaotalk",
-    "kakaotalk-bot",
-    "remote-kakao"
-  ],
   "license": "MPL-2.0",
   "author": "David Lee <me@tica.fun>",
   "type": "module",
