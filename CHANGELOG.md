@@ -299,38 +299,144 @@ Releases of the `remote-kakao` package, which talked to the client over HTTP. Th
 unpublished from npm and restored from the [Software Heritage](https://www.softwareheritage.org/)
 archive.
 
-| Version                                                                  | Date       |
-| ------------------------------------------------------------------------ | ---------- |
-| [5.0.4](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v5.0.4) | 2020-12-28 |
-| [5.0.3](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v5.0.3) | 2020-12-28 |
-| [5.0.2](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v5.0.2) | 2020-12-28 |
-| [5.0.1](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v5.0.1) | 2020-12-28 |
-| [5.0.0](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v5.0.0) | 2020-12-28 |
-| [4.1.0](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v4.1.0) | 2020-12-28 |
-| [4.0.5](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v4.0.5) | 2020-12-28 |
-| [4.0.4](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v4.0.4) | 2020-12-28 |
-| [4.0.3](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v4.0.3) | 2020-12-28 |
-| [4.0.2](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v4.0.2) | 2020-12-28 |
-| [4.0.1](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v4.0.1) | 2020-12-27 |
-| [4.0.0](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v4.0.0) | 2020-12-27 |
-| [3.2.0](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v3.2.0) | 2020-12-08 |
-| [3.1.1](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v3.1.1) | 2020-11-20 |
-| [3.1.0](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v3.1.0) | 2020-11-15 |
-| [3.0.0](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v3.0.0) | 2020-11-15 |
-| [1.2.5](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v1.2.5) | 2020-10-16 |
-| [1.2.4](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v1.2.4) | 2020-10-16 |
-| [1.2.3](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v1.2.3) | 2020-10-15 |
-| [1.2.2](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v1.2.2) | 2020-10-15 |
-| [1.2.1](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v1.2.1) | 2020-10-15 |
-| [1.2.0](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v1.2.0) | 2020-10-15 |
-| [1.1.4](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v1.1.4) | 2020-10-15 |
-| [1.1.3](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v1.1.3) | 2020-10-15 |
-| [1.1.2](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v1.1.2) | 2020-10-15 |
-| [1.1.1](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v1.1.1) | 2020-10-12 |
-| [1.1.0](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v1.1.0) | 2020-10-12 |
-| [1.0.1](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v1.0.1) | 2020-10-12 |
-| [1.0.0](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v1.0.0) | 2020-10-12 |
-| [0.0.1](https://github.com/dn1t/remote-kakao/releases/tag/legacy-v0.0.1) | 2020-10-12 |
+### [5.0.4][legacy-v5.0.4] - 2020-12-28
+
+- Commands get the chat id as `Api.chatId`.
+
+### [5.0.3][legacy-v5.0.3] - 2020-12-28
+
+- On rooted devices the bot app waits for `su` and makes KakaoTalk's data folder readable.
+
+### [5.0.2][legacy-v5.0.2] - 2020-12-28
+
+- `useShareKakao` takes a `rooted` flag that makes the bot app run `su`.
+
+### [5.0.1][legacy-v5.0.1] - 2020-12-28
+
+- The chat id is read from KakaoTalk's database file.
+
+### [5.0.0][legacy-v5.0.0] - 2020-12-28
+
+No code changes.
+
+### [4.1.0][legacy-v4.1.0] - 2020-12-28
+
+No code changes.
+
+### [4.0.5][legacy-v4.0.5] - 2020-12-28
+
+No code changes.
+
+### [4.0.4][legacy-v4.0.4] - 2020-12-28
+
+No code changes.
+
+### [4.0.3][legacy-v4.0.3] - 2020-12-28
+
+- The bot app script is offered as an update only once per server start, and the `update` command
+  replies with the result.
+
+### [4.0.2][legacy-v4.0.2] - 2020-12-28
+
+- With `useShareKakao`, the bot app sends the chat id of the latest message.
+
+### [4.0.1][legacy-v4.0.1] - 2020-12-27
+
+- Only `src` is compiled.
+
+### [4.0.0][legacy-v4.0.0] - 2020-12-27
+
+No code changes. The README explains how to turn on BabelJS in MessengerBot R.
+
+### [3.2.0][legacy-v3.2.0] - 2020-12-08
+
+- **Breaking:** `new Kakao(jsKey)` and `login(email, password)`. The server generates the bot app
+  script with these settings, and a small loader in the bot app downloads and compiles it.
+- `setPrefix`, `setPort` and `useShareKakao`.
+- `Kaling` class, and `ShareKakao` with `Message.sendShareKakao`.
+- **Breaking:** `reply` and `send` tell plain text from KakaoLinks by themselves and no longer take
+  a type. `MsgType` is no longer exported.
+- README in Korean.
+
+### [3.1.1][legacy-v3.1.1] - 2020-11-20
+
+- `Message.send` sends a message to another room.
+- Removed the ES5 bot app script.
+
+### [3.1.0][legacy-v3.1.0] - 2020-11-15
+
+- `Kakao` class with `setPath` and `login`, so commands are loaded from your own folder again.
+- `Exec`, `Kaling` and `MsgType` are exported, and the built files and type declarations are
+  published.
+
+### [3.0.0][legacy-v3.0.0] - 2020-11-15
+
+- **Breaking:** Rewritten. Commands get a `Message` with `command`, `args`, `room`, `author` and
+  `reply` for plain text or KakaoLinks, and an `Api` with the room details. The bot app asks
+  `/check/:cmd` and `POST /command/:cmd`, and sends the replies the server returns.
+- Bot app scripts for MessengerBot R, in ES5 and ES6.
+- Commands are loaded from the package's own `commands` folder, and the server starts on import.
+
+### [1.2.5][legacy-v1.2.5] - 2020-10-16
+
+No code changes.
+
+### [1.2.4][legacy-v1.2.4] - 2020-10-16
+
+- Commands can be async.
+
+### [1.2.3][legacy-v1.2.3] - 2020-10-15
+
+No code changes.
+
+### [1.2.2][legacy-v1.2.2] - 2020-10-15
+
+- Request bodies are parsed as form data, which is what the bot app sends.
+
+### [1.2.1][legacy-v1.2.1] - 2020-10-15
+
+- Request bodies are parsed as JSON.
+
+### [1.2.0][legacy-v1.2.0] - 2020-10-15
+
+No code changes.
+
+### [1.1.4][legacy-v1.1.4] - 2020-10-15
+
+- The bot app sends the sender, the group chat flag and the profile image with each command.
+
+### [1.1.3][legacy-v1.1.3] - 2020-10-15
+
+No code changes.
+
+### [1.1.2][legacy-v1.1.2] - 2020-10-15
+
+- Commands get a third argument with `sender`, `isGroupChat` and `profileImage`.
+- `KakaoLink` and `Api` types are exported.
+- **Breaking:** `/message/:content` takes a POST request.
+
+### [1.1.1][legacy-v1.1.1] - 2020-10-12
+
+No code changes.
+
+### [1.1.0][legacy-v1.1.0] - 2020-10-12
+
+- Commands and arguments are URL-decoded, so non-ASCII commands work.
+
+### [1.0.1][legacy-v1.0.1] - 2020-10-12
+
+No code changes.
+
+### [1.0.0][legacy-v1.0.0] - 2020-10-12
+
+- README and MIT license.
+- Removed the unused `api.ImageDB` placeholder.
+
+### [0.0.1][legacy-v0.0.1] - 2020-10-12
+
+- First release: an Express server that runs command files from a folder. The bot app asks
+  `/has/:command` whether a command exists and `/message/:content` for its reply, plain text or a
+  KakaoLink.
 
 [Unreleased]: https://github.com/dn1t/remote-kakao/compare/v2.0.0-alpha.3...HEAD
 [2.0.0-alpha.3]: https://github.com/dn1t/remote-kakao/compare/v2.0.0-alpha.2...v2.0.0-alpha.3
@@ -362,3 +468,33 @@ archive.
 [0.2.0-alpha.1]: https://github.com/dn1t/remote-kakao/compare/v0.2.0-alpha.0...v0.2.0-alpha.1
 [0.2.0-alpha.0]: https://github.com/dn1t/remote-kakao/compare/v0.1.0...v0.2.0-alpha.0
 [0.1.0]: https://github.com/dn1t/remote-kakao/compare/legacy-v5.0.4...v0.1.0
+[legacy-v5.0.4]: https://github.com/dn1t/remote-kakao/compare/legacy-v5.0.3...legacy-v5.0.4
+[legacy-v5.0.3]: https://github.com/dn1t/remote-kakao/compare/legacy-v5.0.2...legacy-v5.0.3
+[legacy-v5.0.2]: https://github.com/dn1t/remote-kakao/compare/legacy-v5.0.1...legacy-v5.0.2
+[legacy-v5.0.1]: https://github.com/dn1t/remote-kakao/compare/legacy-v5.0.0...legacy-v5.0.1
+[legacy-v5.0.0]: https://github.com/dn1t/remote-kakao/compare/legacy-v4.1.0...legacy-v5.0.0
+[legacy-v4.1.0]: https://github.com/dn1t/remote-kakao/compare/legacy-v4.0.5...legacy-v4.1.0
+[legacy-v4.0.5]: https://github.com/dn1t/remote-kakao/compare/legacy-v4.0.4...legacy-v4.0.5
+[legacy-v4.0.4]: https://github.com/dn1t/remote-kakao/compare/legacy-v4.0.3...legacy-v4.0.4
+[legacy-v4.0.3]: https://github.com/dn1t/remote-kakao/compare/legacy-v4.0.2...legacy-v4.0.3
+[legacy-v4.0.2]: https://github.com/dn1t/remote-kakao/compare/legacy-v4.0.1...legacy-v4.0.2
+[legacy-v4.0.1]: https://github.com/dn1t/remote-kakao/compare/legacy-v4.0.0...legacy-v4.0.1
+[legacy-v4.0.0]: https://github.com/dn1t/remote-kakao/compare/legacy-v3.2.0...legacy-v4.0.0
+[legacy-v3.2.0]: https://github.com/dn1t/remote-kakao/compare/legacy-v3.1.1...legacy-v3.2.0
+[legacy-v3.1.1]: https://github.com/dn1t/remote-kakao/compare/legacy-v3.1.0...legacy-v3.1.1
+[legacy-v3.1.0]: https://github.com/dn1t/remote-kakao/compare/legacy-v3.0.0...legacy-v3.1.0
+[legacy-v3.0.0]: https://github.com/dn1t/remote-kakao/compare/legacy-v1.2.5...legacy-v3.0.0
+[legacy-v1.2.5]: https://github.com/dn1t/remote-kakao/compare/legacy-v1.2.4...legacy-v1.2.5
+[legacy-v1.2.4]: https://github.com/dn1t/remote-kakao/compare/legacy-v1.2.3...legacy-v1.2.4
+[legacy-v1.2.3]: https://github.com/dn1t/remote-kakao/compare/legacy-v1.2.2...legacy-v1.2.3
+[legacy-v1.2.2]: https://github.com/dn1t/remote-kakao/compare/legacy-v1.2.1...legacy-v1.2.2
+[legacy-v1.2.1]: https://github.com/dn1t/remote-kakao/compare/legacy-v1.2.0...legacy-v1.2.1
+[legacy-v1.2.0]: https://github.com/dn1t/remote-kakao/compare/legacy-v1.1.4...legacy-v1.2.0
+[legacy-v1.1.4]: https://github.com/dn1t/remote-kakao/compare/legacy-v1.1.3...legacy-v1.1.4
+[legacy-v1.1.3]: https://github.com/dn1t/remote-kakao/compare/legacy-v1.1.2...legacy-v1.1.3
+[legacy-v1.1.2]: https://github.com/dn1t/remote-kakao/compare/legacy-v1.1.1...legacy-v1.1.2
+[legacy-v1.1.1]: https://github.com/dn1t/remote-kakao/compare/legacy-v1.1.0...legacy-v1.1.1
+[legacy-v1.1.0]: https://github.com/dn1t/remote-kakao/compare/legacy-v1.0.1...legacy-v1.1.0
+[legacy-v1.0.1]: https://github.com/dn1t/remote-kakao/compare/legacy-v1.0.0...legacy-v1.0.1
+[legacy-v1.0.0]: https://github.com/dn1t/remote-kakao/compare/legacy-v0.0.1...legacy-v1.0.0
+[legacy-v0.0.1]: https://github.com/dn1t/remote-kakao/releases/tag/legacy-v0.0.1
