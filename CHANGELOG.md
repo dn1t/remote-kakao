@@ -39,6 +39,7 @@ branch.
 ### Changed
 
 - **Breaking:** Rewritten from scratch. The v2 code was removed.
+- License changed from MIT to MPL-2.0.
 
 ### Fixed
 
